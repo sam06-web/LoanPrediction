@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="AI-powered Loan Prediction System using Random Forest Machine Learning Model. Get instant loan approval predictions.">
+    <title>LoanSense AI — Smart Loan Prediction</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Background animated particles -->
+    <div class="bg-particles" id="bgParticles"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="material-icons-round logo-icon">account_balance</span>
+                <h1>Loan<span class="accent">Sense</span> AI</h1>
+            </div>
+            <div class="header-badge">
+                <span class="material-icons-round">smart_toy</span>
+                <span>Random Forest Model</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero-text">
+                <h2>Smart Loan <span class="gradient-text">Prediction</span></h2>
+                <p>Get instant loan approval predictions powered by AI.</p>
+            </div>
+            <!-- <div class="stats-row">
+                <div class="stat-card">
+                    <span class="material-icons-round">forest</span>
+                    <div class="stat-value">50</div>
+                    <div class="stat-label">Decision Trees</div>
+                </div>
+                <div class="stat-card">
+                    <span class="material-icons-round">analytics</span>
+                    <div class="stat-value">91.7%</div>
+                    <div class="stat-label">Accuracy</div>
+                </div>
+                <div class="stat-card">
+                    <span class="material-icons-round">dataset</span>
+                    <div class="stat-value">45K+</div>
+                    <div class="stat-label">Training Data</div>
+                </div>
+            </div> -->
+        </section>
+
+        <!-- Prediction Form -->
+        <section class="form-section" id="formSection">
+            <div class="form-card">
+                <div class="form-header">
+                    <span class="material-icons-round">assignment</span>
+                    <h3>Loan Application</h3>
+                </div>
+                <form id="predictionForm">
+                    <!-- Personal Info Group -->
+                    <div class="form-group-title">
+                        <span class="material-icons-round">person</span>
+                        Personal Information
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="person_age">Age</label>
+                            <input type="number" id="person_age" min="1" max="100" placeholder="e.g. 25" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="person_gender">Gender</label>
+                            <select id="person_gender" required>
+                                <option value="" disabled selected>Select</option>
+                                <option value="female">Female</option>
+                                <option value="male">Male</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="person_education">Education</label>
+                            <select id="person_education" required>
+                                <option value="" disabled selected>Select</option>
+                                <option value="High School">High School</option>
+                                <option value="Associate">Associate</option>
+                                <option value="Bachelor">Bachelor</option>
+                                <option value="Master">Master</option>
+                                <option value="Doctorate">Doctorate</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="person_income">Annual Income (₹)</label>
+                            <input type="number" id="person_income" min="0" placeholder="e.g. 50000" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="person_emp_exp">Employment Experience (yrs)</label>
+                            <input type="number" id="person_emp_exp" min="0" max="50" placeholder="e.g. 3" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="person_home_ownership">Home Ownership</label>
+                            <select id="person_home_ownership" required>
+                                <option value="" disabled selected>Select</option>
+                                <option value="RENT">Rent</option>
+                                <option value="OWN">Own</option>
+                                <option value="MORTGAGE">Mortgage</option>
+                                <option value="OTHER">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Loan Details Group -->
+                    <div class="form-group-title">
+                        <span class="material-icons-round">payments</span>
+                        Loan Details
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="loan_amnt">Loan Amount (₹)</label>
+                            <input type="number" id="loan_amnt" min="0" placeholder="e.g. 10000" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="loan_intent">Loan Purpose</label>
+                            <select id="loan_intent" required>
+                                <option value="" disabled selected>Select</option>
+                                <option value="EDUCATION">Education</option>
+                                <option value="MEDICAL">Medical</option>
+                                <option value="PERSONAL">Personal</option>
+                                <option value="VENTURE">Venture</option>
+                                <option value="HOMEIMPROVEMENT">Home Improvement</option>
+                                <option value="DEBTCONSOLIDATION">Debt Consolidation</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="loan_int_rate">Interest Rate (%)</label>
+                            <input type="number" id="loan_int_rate" min="0" max="30" step="0.01" placeholder="e.g. 11.0"
+                                required>
+                        </div>
+                        <div class="form-field">
+                            <label for="loan_percent_income">Loan % of Income (auto)</label>
+                            <input type="number" id="loan_percent_income" min="0" step="0.01" placeholder="Auto"
+                                readonly required>
+                        </div>
+                    </div>
+
+                    <!-- Credit Info Group -->
+                    <div class="form-group-title">
+                        <span class="material-icons-round">credit_score</span>
+                        Credit Information
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="cb_person_cred_hist_length">Credit History (yrs)</label>
+                            <input type="number" id="cb_person_cred_hist_length" min="0" max="30" placeholder="e.g. 3"
+                                required>
+                        </div>
+                        <div class="form-field">
+                            <label for="credit_score">Credit Score</label>
+                            <input type="number" id="credit_score" min="300" max="850" placeholder="e.g. 650" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="previous_loan_defaults_on_file">Previous Loan Defaults</label>
+                            <select id="previous_loan_defaults_on_file" required>
+                                <option value="" disabled selected>Select</option>
+                                <option value="No">No</option>
+                                <option value="Yes">Yes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="predict-btn" id="predictBtn">
+                        <span class="material-icons-round">psychology</span>
+                        <span>Predict Loan Status</span>
+                        <div class="btn-shimmer"></div>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="result-section hidden" id="resultSection">
+            <div class="result-card" id="resultCard">
+                <div class="result-header">
+                    <span class="material-icons-round result-icon" id="resultIcon">check_circle</span>
+                    <h3 id="resultTitle">Prediction Result</h3>
+                </div>
+                <div class="result-body">
+                    <div class="probability-ring" id="probabilityRing">
+                        <svg viewBox="0 0 120 120">
+                            <circle class="ring-bg" cx="60" cy="60" r="52" />
+                            <circle class="ring-progress" cx="60" cy="60" r="52" id="ringProgress" />
+                        </svg>
+                        <div class="ring-text">
+                            <span class="ring-value" id="ringValue">0%</span>
+                            <span class="ring-label">Probability</span>
+                        </div>
+                    </div>
+                    <div class="result-details">
+                        <div class="result-status" id="resultStatus">APPROVED</div>
+                        <p class="result-desc" id="resultDesc">Based on the provided information, the loan application
+                            is likely to be approved.</p>
+                        <div class="risk-meter">
+                            <div class="risk-label">Risk Level</div>
+                            <div class="risk-bar">
+                                <div class="risk-fill" id="riskFill"></div>
+                            </div>
+                            <div class="risk-labels">
+                                <span>Low</span>
+                                <span>Medium</span>
+                                <span>High</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="reset-btn" id="resetBtn">
+                    <span class="material-icons-round">replay</span>
+                    Try Another Prediction
+                </button>
+            </div>
+        </section>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay hidden" id="loadingOverlay">
+            <div class="loader">
+                <div class="loader-spinner"></div>
+                <p>Analyzing with Random Forest...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>LoanSense AI — Powered by Random Forest Machine Learning Model</p>
+        <p class="footer-sub">Model trained on 45,000+ loan records • 91.72% Accuracy • 50 Decision Trees</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
